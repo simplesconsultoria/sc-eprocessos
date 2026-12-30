@@ -80,6 +80,11 @@ class TestVereadoresListingSerialization:
         missing = [i for i, item in self.items.items() if not item["description"]]
         assert missing == []
 
+    def test_item_with_photo_keeps_image_field(self):
+        item = self.items["546914"]
+        assert item["image_field"] == "image"
+        assert item["image_scales"]["image"] == item["image"]
+
 
 class TestVereadorSerialization:
     """Test VereadorItem serialization via ISerializeToJson."""

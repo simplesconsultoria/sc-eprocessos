@@ -1,6 +1,7 @@
 """Tests for MesaItem serialization."""
 
 from pathlib import Path
+from sc.eprocessos.cache import invalidate_all
 
 import pytest
 
@@ -28,3 +29,17 @@ class TestMesaSerialization:
         assert data["@type"] == "Mesa"
         assert "parent" in data
         assert data["parent"]["title"] == "Mesas Diretoras"
+
+
+class TestMesaListingSerialization:
+    """Test the serialization of the items listed by the facade."""
+
+    @pytest.mark.vcr(_c("TestMesasList.test_list"))
+    def test_items_have_empty_image_field(self, facade, serialize):
+        """Without an image, image_field is empty, not missing."""
+        # The listing is cached in RAM; flush it so the test hits its cassette.
+        invalidate_all()
+        items = serialize(facade)["items"]
+        assert len(items) > 0
+        assert {item["@type"] for item in items} == {"Mesa"}
+        assert [item.get("image_field") for item in items] == [""] * len(items)

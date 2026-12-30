@@ -72,6 +72,9 @@ class BaseItemSerializer:
             "@id": self.context.facade.absolute_url(),
             "title": self.context.facade.Title(),
         }
+        # Like a catalog summary: an empty value tells listings there is no image,
+        # while a missing key makes them show the default one.
+        result.setdefault("image_field", "")
         for transformer in self.list_transformers():
             transformer(data, result)
         # Include plone.restapi expandable elements (breadcrumbs, navigation, etc.)
