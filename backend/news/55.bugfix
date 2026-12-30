@@ -1,0 +1,1 @@
+Fixed grid listings showing the default image for e-Processos items without an image: every item is now serialized with `image_field`, empty when there is no image. @ericof
